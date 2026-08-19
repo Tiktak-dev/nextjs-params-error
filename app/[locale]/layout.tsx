@@ -1,4 +1,5 @@
-import { i18n, type Locale } from "@/i18n.config";
+import { notFound } from "next/navigation";
+import { i18n, isLocale, type Locale } from "@/i18n.config";
 
 export const dynamicParams = false;
 
@@ -11,9 +12,10 @@ export default async function LocaleLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  if (!isLocale(locale)) notFound();
 
   return (
     <html lang={locale}>

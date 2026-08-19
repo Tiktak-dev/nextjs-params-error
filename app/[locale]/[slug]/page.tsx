@@ -1,4 +1,4 @@
-import type { Locale } from "@/i18n.config";
+import { isLocale, type Locale } from "@/i18n.config";
 
 export const dynamicParams = false;
 
@@ -10,8 +10,11 @@ export const dynamicParams = false;
 export async function generateStaticParams({
   params,
 }: {
-  params: { locale: Locale };
+  params: { locale: string };
 }): Promise<{ slug: string }[]> {
+  if (!isLocale(params.locale)) {
+    throw new Error(`Unknown locale from parent generateStaticParams: ${params.locale}`);
+  }
   return [{ slug: `post-${params.locale}` }];
 }
 
